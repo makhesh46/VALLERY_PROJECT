@@ -3,8 +3,10 @@ import axios from 'axios';
 import ProductCard from '../components/ProductCard.js';
 import RequestModal from '../components/RequestModal.js';
 import { motion } from 'framer-motion';
+import { useStore } from '../store/useStore.js';
 
 export default function Products() {
+  const { settings } = useStore();
   const [products, setProducts] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -81,10 +83,12 @@ export default function Products() {
             transition: 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1)'
           }}
         >
-          <h1 className="text-5xl md:text-6xl font-serif text-white mb-6">The Collection</h1>
+          <h1 className="text-5xl md:text-6xl font-serif text-white mb-6">
+            {settings?.collectionTitle || 'The Collection'}
+          </h1>
           <p className="text-white/50 max-w-2xl mx-auto">
-            Browse our complete range of precision-engineered agricultural machinery and smart farming solutions. 
-            Every product is built with rugged durability, advanced engineering, and uncompromising attention to performance.
+            {settings?.collectionDescription ||
+              'Browse our complete range of precision-engineered agricultural machinery and smart farming solutions. Every product is built with rugged durability, advanced engineering, and uncompromising attention to performance.'}
           </p>
         </motion.div>
 

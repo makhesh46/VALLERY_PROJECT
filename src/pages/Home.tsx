@@ -110,8 +110,13 @@ export default function Home() {
       <section className="py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="flex justify-between items-end mb-16">
           <div>
-            <h2 className="text-4xl font-serif text-white mb-4">Featured Works</h2>
-            <p className="text-white/50 max-w-xl">Explore our latest agricultural innovations, engineered with precision and built to transform modern farming.</p>
+            <h2 className="text-4xl font-serif text-white mb-4">
+              {settings?.featuredTitle || 'Featured Works'}
+            </h2>
+            <p className="text-white/50 max-w-xl">
+              {settings?.featuredDescription ||
+                'Explore our latest agricultural innovations, engineered with precision and built to transform modern farming.'}
+            </p>
           </div>
           <Link to="/products" className="hidden md:inline-block text-sm uppercase tracking-widest text-[#c5a059] hover:text-white transition-colors border-b border-[#c5a059] pb-1">
             View All

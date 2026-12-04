@@ -36,6 +36,17 @@ export default function Dashboard() {
     heroSubtitle: settings?.heroSubtitle || '',
     heroTitle: settings?.heroTitle || '',
     heroButton: settings?.heroButton || '',
+    featuredTitle: settings?.featuredTitle || '',
+    featuredDescription: settings?.featuredDescription || '',
+    collectionTitle: settings?.collectionTitle || '',
+    collectionDescription: settings?.collectionDescription || '',
+    aboutTitle: settings?.aboutTitle || '',
+    aboutSubtitle: settings?.aboutSubtitle || '',
+    aboutStory: settings?.aboutStory || '',
+    aboutPhilosophyTitle: settings?.aboutPhilosophyTitle || '',
+    aboutPhilosophyText: settings?.aboutPhilosophyText || '',
+    aboutProcessTitle: settings?.aboutProcessTitle || '',
+    aboutProcessText: settings?.aboutProcessText || '',
     atelierAddress: settings?.atelierAddress || '',
     instagramUsername: settings?.instagramUsername || '',
     websiteDescription: settings?.websiteDescription || '',
@@ -55,6 +66,25 @@ export default function Dashboard() {
         heroSubtitle: settings.heroSubtitle || 'Bespoke Metal Craft',
         heroTitle: settings.heroTitle || 'Where Metal Meets Mastery',
         heroButton: settings.heroButton || 'Explore Collection',
+        featuredTitle: settings.featuredTitle || 'Featured Works',
+        featuredDescription:
+          settings.featuredDescription ||
+          'Explore our latest agricultural innovations, engineered with precision and built to transform modern farming.',
+        collectionTitle: settings.collectionTitle || 'The Collection',
+        collectionDescription: settings.collectionDescription || 'Browse our complete range of precision-engineered agricultural machinery and smart farming solutions. Every product is built with rugged durability, advanced engineering, and uncompromising attention to performance.',
+        aboutTitle: settings.aboutTitle || 'The Atelier',
+        aboutSubtitle: settings.aboutSubtitle || 'Forging the Future of Agriculture',
+        aboutStory:
+          settings.aboutStory ||
+          'VALLERY AgriWorks was founded on a singular vision: to redefine modern agriculture through precision-engineered machinery and innovative rural technologies. Our workshop combines rugged fabrication expertise with advanced engineering to create durable solutions built for the future of farming.\n\nEvery machine that leaves our facility reflects our commitment to performance, reliability, and craftsmanship. We don’t simply manufacture equipment; we engineer tools that empower farmers, increase productivity, and withstand real-world agricultural demands.\n\nFrom smart farming systems and custom agricultural machinery to heavy-duty field equipment and next-generation rural mobility solutions, our work is defined by uncompromising durability, functional innovation, and a bold engineering identity.',
+        aboutPhilosophyTitle: settings.aboutPhilosophyTitle || 'Our Philosophy',
+        aboutPhilosophyText:
+          settings.aboutPhilosophyText ||
+          'We believe that true luxury lies in the details. The weight of a handle, the patina of aged brass, the perfect weld—these are the elements that transform the ordinary into the extraordinary.',
+        aboutProcessTitle: settings.aboutProcessTitle || 'Our Process',
+        aboutProcessText:
+          settings.aboutProcessText ||
+          'Each project begins with a dialogue. We work closely with our clients to understand their vision, translating concepts into detailed designs before our master craftsmen bring them to life.',
         atelierAddress: settings.atelierAddress || 'Kanniyakumari\nTamil Nadu\nIndia',
         instagramUsername: settings.instagramUsername || '@vallery_studio.lab',
         websiteDescription: settings.websiteDescription || 'Crafting innovative agricultural machinery and smart farming solutions with uncompromising durability and precision engineering.',
@@ -173,6 +203,17 @@ export default function Dashboard() {
     formData.append('heroSubtitle', settingsForm.heroSubtitle);
     formData.append('heroTitle', settingsForm.heroTitle);
     formData.append('heroButton', settingsForm.heroButton);
+    formData.append('featuredTitle', settingsForm.featuredTitle);
+    formData.append('featuredDescription', settingsForm.featuredDescription);
+    formData.append('collectionTitle', settingsForm.collectionTitle);
+    formData.append('collectionDescription', settingsForm.collectionDescription);
+    formData.append('aboutTitle', settingsForm.aboutTitle);
+    formData.append('aboutSubtitle', settingsForm.aboutSubtitle);
+    formData.append('aboutStory', settingsForm.aboutStory);
+    formData.append('aboutPhilosophyTitle', settingsForm.aboutPhilosophyTitle);
+    formData.append('aboutPhilosophyText', settingsForm.aboutPhilosophyText);
+    formData.append('aboutProcessTitle', settingsForm.aboutProcessTitle);
+    formData.append('aboutProcessText', settingsForm.aboutProcessText);
     formData.append('atelierAddress', settingsForm.atelierAddress);
     formData.append('instagramUsername', settingsForm.instagramUsername);
     formData.append('websiteDescription', settingsForm.websiteDescription);
@@ -187,7 +228,8 @@ export default function Dashboard() {
       });
       setSettings(res.data);
       if (res.data.warning === 'DATABASE_COLUMNS_MISSING') {
-        showMessage('Settings saved! Run SQL query in Supabase to sync Hero text.', 'error');
+        const cols = res.data.missingColumns?.length ? ` (${res.data.missingColumns.join(', ')})` : '';
+        showMessage(`Settings saved! Run SQL query in Supabase to sync missing columns${cols}.`, 'error');
       } else {
         showMessage('Settings updated successfully');
       }
@@ -510,6 +552,141 @@ export default function Dashboard() {
                         value={settingsForm.heroButton}
                         onChange={(e) => setSettingsForm({ ...settingsForm, heroButton: e.target.value })}
                       />
+                    </div>
+                  </div>
+
+                  <div className="border-t border-white/10 pt-6 space-y-6">
+                    <h3 className="text-lg font-serif text-[#c5a059]">Featured Works Section</h3>
+
+                    <div>
+                      <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Featured Section Title</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Featured Works"
+                        className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#c5a059]"
+                        value={settingsForm.featuredTitle}
+                        onChange={(e) => setSettingsForm({ ...settingsForm, featuredTitle: e.target.value })}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Featured Section Description</label>
+                      <textarea
+                        rows={3}
+                        placeholder="Explore our latest agricultural innovations, engineered with precision and built to transform modern farming."
+                        className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#c5a059] resize-none"
+                        value={settingsForm.featuredDescription}
+                        onChange={(e) => setSettingsForm({ ...settingsForm, featuredDescription: e.target.value })}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="border-t border-white/10 pt-6 space-y-6">
+                    <h3 className="text-lg font-serif text-[#c5a059]">Collection Page Settings</h3>
+
+                    <div>
+                      <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Collection Title</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. The Collection"
+                        className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#c5a059]"
+                        value={settingsForm.collectionTitle}
+                        onChange={(e) => setSettingsForm({ ...settingsForm, collectionTitle: e.target.value })}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Collection Description</label>
+                      <textarea
+                        rows={3}
+                        placeholder="Browse our complete range of precision-engineered agricultural machinery and smart farming solutions..."
+                        className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#c5a059] resize-none"
+                        value={settingsForm.collectionDescription}
+                        onChange={(e) => setSettingsForm({ ...settingsForm, collectionDescription: e.target.value })}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="border-t border-white/10 pt-6 space-y-6">
+                    <h3 className="text-lg font-serif text-[#c5a059]">About Page Settings</h3>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">About Title</label>
+                        <input
+                          type="text"
+                          placeholder="e.g. The Atelier"
+                          className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#c5a059]"
+                          value={settingsForm.aboutTitle}
+                          onChange={(e) => setSettingsForm({ ...settingsForm, aboutTitle: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">About Subtitle</label>
+                        <input
+                          type="text"
+                          placeholder="e.g. Forging the Future of Agriculture"
+                          className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#c5a059]"
+                          value={settingsForm.aboutSubtitle}
+                          onChange={(e) => setSettingsForm({ ...settingsForm, aboutSubtitle: e.target.value })}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">About Story Paragraphs (separate paragraphs with a blank line)</label>
+                      <textarea
+                        rows={7}
+                        className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#c5a059]"
+                        value={settingsForm.aboutStory}
+                        onChange={(e) => setSettingsForm({ ...settingsForm, aboutStory: e.target.value })}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Philosophy Card Title</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. Our Philosophy"
+                            className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#c5a059]"
+                            value={settingsForm.aboutPhilosophyTitle}
+                            onChange={(e) => setSettingsForm({ ...settingsForm, aboutPhilosophyTitle: e.target.value })}
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Philosophy Card Text</label>
+                          <textarea
+                            rows={4}
+                            className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#c5a059] resize-none"
+                            value={settingsForm.aboutPhilosophyText}
+                            onChange={(e) => setSettingsForm({ ...settingsForm, aboutPhilosophyText: e.target.value })}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Process Card Title</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. Our Process"
+                            className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#c5a059]"
+                            value={settingsForm.aboutProcessTitle}
+                            onChange={(e) => setSettingsForm({ ...settingsForm, aboutProcessTitle: e.target.value })}
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Process Card Text</label>
+                          <textarea
+                            rows={4}
+                            className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#c5a059] resize-none"
+                            value={settingsForm.aboutProcessText}
+                            onChange={(e) => setSettingsForm({ ...settingsForm, aboutProcessText: e.target.value })}
+                          />
+                        </div>
+                      </div>
                     </div>
                   </div>
 
