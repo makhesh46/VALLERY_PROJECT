@@ -255,32 +255,40 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-[#0a0a0a] flex flex-col md:flex-row pt-20">
       {/* Sidebar */}
-      <div className="w-full md:w-64 bg-[#1a1a1a] border-r border-white/10 flex flex-col">
-        <div className="p-6 border-b border-white/10">
-          <h2 className="text-xl font-serif text-white mb-1">Admin Panel</h2>
-          <p className="text-xs text-white/50 uppercase tracking-widest">Welcome, {admin?.name}</p>
+      <div className="w-full md:w-64 bg-[#1a1a1a] border-b md:border-b-0 md:border-r border-white/10 flex flex-col shrink-0">
+        <div className="p-4 sm:p-6 border-b border-white/10 flex items-center justify-between md:block">
+          <div>
+            <h2 className="text-lg sm:text-xl font-serif text-white mb-0.5 md:mb-1">Admin Panel</h2>
+            <p className="text-xs text-white/50 uppercase tracking-widest">Welcome, {admin?.name}</p>
+          </div>
+          <button 
+            onClick={handleLogout}
+            className="md:hidden flex items-center px-3 py-2 text-xs text-red-400 hover:bg-red-400/10 rounded-lg transition-colors"
+          >
+            <LogOut size={16} className="mr-1.5" /> Sign Out
+          </button>
         </div>
-        <nav className="flex-1 p-4 space-y-2">
+        <nav className="flex md:flex-col flex-1 p-2 sm:p-4 gap-2 overflow-x-auto">
           <button 
             onClick={() => setActiveTab('products')}
-            className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors ${activeTab === 'products' ? 'bg-[#c5a059] text-black font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'}`}
+            className={`flex-1 md:flex-none md:w-full flex items-center justify-center md:justify-start px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-sm transition-colors whitespace-nowrap ${activeTab === 'products' ? 'bg-[#c5a059] text-black font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'}`}
           >
-            <Package size={18} className="mr-3" /> Products
+            <Package size={18} className="mr-2 md:mr-3 shrink-0" /> Products
           </button>
           <button 
             onClick={() => setActiveTab('requests')}
-            className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors ${activeTab === 'requests' ? 'bg-[#c5a059] text-black font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'}`}
+            className={`flex-1 md:flex-none md:w-full flex items-center justify-center md:justify-start px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-sm transition-colors whitespace-nowrap ${activeTab === 'requests' ? 'bg-[#c5a059] text-black font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'}`}
           >
-            <Inbox size={18} className="mr-3" /> Requests
+            <Inbox size={18} className="mr-2 md:mr-3 shrink-0" /> Requests
           </button>
           <button 
             onClick={() => setActiveTab('settings')}
-            className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors ${activeTab === 'settings' ? 'bg-[#c5a059] text-black font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'}`}
+            className={`flex-1 md:flex-none md:w-full flex items-center justify-center md:justify-start px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-sm transition-colors whitespace-nowrap ${activeTab === 'settings' ? 'bg-[#c5a059] text-black font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'}`}
           >
-            <SettingsIcon size={18} className="mr-3" /> Settings
+            <SettingsIcon size={18} className="mr-2 md:mr-3 shrink-0" /> Settings
           </button>
         </nav>
-        <div className="p-4 border-t border-white/10">
+        <div className="hidden md:block p-4 border-t border-white/10">
           <button 
             onClick={handleLogout}
             className="w-full flex items-center px-4 py-3 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors"
@@ -291,10 +299,10 @@ export default function Dashboard() {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 p-8 overflow-y-auto relative">
+      <div className="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto relative">
         {message && (
-          <div className={`absolute top-8 right-8 px-6 py-3 rounded-lg shadow-lg z-50 transition-all ${
-            message.type === 'success' ? 'bg-green-500/20 text-green-200 border border-green-500/50' : 'bg-red-500/20 text-red-200 border border-red-500/50'
+          <div className={`fixed top-24 left-4 right-4 sm:left-auto sm:right-8 sm:max-w-md px-5 py-3 rounded-lg shadow-lg z-50 transition-all text-sm ${
+            message.type === 'success' ? 'bg-green-950/90 text-green-200 border border-green-500/50' : 'bg-red-950/90 text-red-200 border border-red-500/50'
           }`}>
             {message.text}
           </div>
@@ -308,21 +316,65 @@ export default function Dashboard() {
             {/* Products Tab */}
             {activeTab === 'products' && (
               <div>
-                <div className="flex justify-between items-center mb-8">
-                  <h1 className="text-3xl font-serif text-white">Product Management</h1>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 md:mb-8">
+                  <h1 className="text-2xl sm:text-3xl font-serif text-white">Product Management</h1>
                   <button 
                     onClick={() => {
                       setEditingProduct(null);
                       setProductForm({ name: '', price: '', description: '', isPublished: true, images: [], existingImages: [] });
                       setIsProductModalOpen(true);
                     }}
-                    className="flex items-center bg-[#c5a059] text-black px-4 py-2 rounded-lg text-sm uppercase tracking-widest font-medium hover:bg-white transition-colors"
+                    className="flex items-center justify-center bg-[#c5a059] text-black px-4 py-2.5 rounded-lg text-sm uppercase tracking-widest font-medium hover:bg-white transition-colors w-full sm:w-auto"
                   >
                     <Plus size={16} className="mr-2" /> Add Product
                   </button>
                 </div>
 
-                <div className="bg-[#1a1a1a] rounded-2xl border border-white/10 overflow-hidden">
+                {/* Mobile Product Cards */}
+                <div className="grid gap-4 md:hidden">
+                  {products.map((product: any) => (
+                    <div key={product._id} className="bg-[#1a1a1a] p-4 rounded-xl border border-white/10 flex items-center gap-4">
+                      <img src={product.imageUrl} alt={product.name} className="w-16 h-16 object-cover rounded-lg shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-medium text-white truncate">{product.name}</h3>
+                        <p className="text-sm text-[#c5a059] mt-0.5">₹{product.price}</p>
+                        <span className={`inline-block mt-1.5 px-2 py-0.5 rounded text-xs ${product.isPublished ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'}`}>
+                          {product.isPublished ? 'Published' : 'Draft'}
+                        </span>
+                      </div>
+                      <div className="flex flex-col gap-2 shrink-0">
+                        <button 
+                          onClick={() => {
+                            setEditingProduct(product);
+                            setProductForm({
+                              name: product.name,
+                              price: product.price.toString(),
+                              description: product.description,
+                              isPublished: product.isPublished,
+                              images: [],
+                              existingImages: product.imageUrls || [product.imageUrl]
+                            });
+                            setIsProductModalOpen(true);
+                          }}
+                          aria-label="Edit product"
+                          className="p-2 text-white/60 hover:text-[#c5a059] bg-black/30 rounded-lg transition-colors"
+                        >
+                          <Edit size={18} />
+                        </button>
+                        <button 
+                          onClick={() => setProductToDelete(product._id)}
+                          aria-label="Delete product"
+                          className="p-2 text-white/60 hover:text-red-400 bg-black/30 rounded-lg transition-colors"
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Product Table */}
+                <div className="hidden md:block bg-[#1a1a1a] rounded-2xl border border-white/10 overflow-x-auto">
                   <table className="w-full text-left text-sm text-white/70">
                     <thead className="text-xs uppercase tracking-widest bg-black/50 text-white/50 border-b border-white/10">
                       <tr>
@@ -381,13 +433,13 @@ export default function Dashboard() {
             {/* Requests Tab */}
             {activeTab === 'requests' && (
               <div>
-                <h1 className="text-3xl font-serif text-white mb-8">Customer Requests</h1>
+                <h1 className="text-2xl sm:text-3xl font-serif text-white mb-6 md:mb-8">Customer Requests</h1>
                 <div className="grid gap-6">
                   {requests.map((req: any) => (
-                    <div key={req._id} className="bg-[#1a1a1a] p-6 rounded-2xl border border-white/10 flex flex-col md:flex-row gap-6">
-                      <div className="flex-1">
-                        <div className="flex justify-between items-start mb-4">
-                          <div>
+                    <div key={req._id} className="bg-[#1a1a1a] p-4 sm:p-6 rounded-2xl border border-white/10 flex flex-col md:flex-row gap-6">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap justify-between items-start gap-2 mb-4">
+                          <div className="min-w-0">
                             <h3 className="text-xl font-serif text-white">{req.customerName}</h3>
                             <p className="text-sm text-white/50">
                               {req.createdAt || req.created_at ? new Date(req.createdAt || req.created_at).toLocaleString() : 'No date available'}
@@ -396,7 +448,7 @@ export default function Dashboard() {
                           <select
                             value={req.status}
                             onChange={(e) => handleUpdateStatus(req._id, e.target.value)}
-                            className={`bg-black/50 border border-white/10 rounded px-3 py-1 text-xs uppercase tracking-widest focus:outline-none ${
+                            className={`bg-black/50 border border-white/10 rounded px-3 py-1.5 text-xs uppercase tracking-widest focus:outline-none ${
                               req.status === 'pending' ? 'text-yellow-400' : req.status === 'contacted' ? 'text-blue-400' : 'text-green-400'
                             }`}
                           >
@@ -405,10 +457,10 @@ export default function Dashboard() {
                             <option value="completed">Resolved</option>
                           </select>
                         </div>
-                        <div className="grid grid-cols-2 gap-4 text-sm text-white/70 mb-4">
-                          <div><strong className="text-white/40 uppercase tracking-widest text-xs block mb-1">Email</strong> {req.email}</div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-white/70 mb-4">
+                          <div className="break-all"><strong className="text-white/40 uppercase tracking-widest text-xs block mb-1">Email</strong> {req.email}</div>
                           <div><strong className="text-white/40 uppercase tracking-widest text-xs block mb-1">Phone</strong> {req.phoneNumber}</div>
-                          <div className="col-span-2"><strong className="text-white/40 uppercase tracking-widest text-xs block mb-1">Address</strong> {req.address}</div>
+                          <div className="sm:col-span-2"><strong className="text-white/40 uppercase tracking-widest text-xs block mb-1">Address</strong> {req.address}</div>
                         </div>
                         {req.message && (
                           <div className="bg-black/30 p-4 rounded-lg border border-white/5">
@@ -431,8 +483,8 @@ export default function Dashboard() {
             {/* Settings Tab */}
             {activeTab === 'settings' && (
               <div className="max-w-2xl">
-                <h1 className="text-3xl font-serif text-white mb-8">Website Settings</h1>
-                <form onSubmit={handleSettingsSubmit} className="bg-[#1a1a1a] p-8 rounded-2xl border border-white/10 space-y-6">
+                <h1 className="text-2xl sm:text-3xl font-serif text-white mb-6 md:mb-8">Website Settings</h1>
+                <form onSubmit={handleSettingsSubmit} className="bg-[#1a1a1a] p-5 sm:p-8 rounded-2xl border border-white/10 space-y-6">
                   <div>
                     <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Website Title</label>
                     <input
@@ -460,7 +512,7 @@ export default function Dashboard() {
                       onChange={(e) => setSettingsForm({ ...settingsForm, adminName: e.target.value })}
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Admin Email</label>
                       <input
@@ -742,10 +794,10 @@ export default function Dashboard() {
       {/* Product Modal */}
       {isProductModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#1a1a1a] border border-white/10 rounded-2xl w-full max-w-2xl overflow-hidden p-8">
+          <div className="bg-[#1a1a1a] border border-white/10 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-8">
             <h2 className="text-2xl font-serif text-white mb-6">{editingProduct ? 'Edit Product' : 'Add New Product'}</h2>
             <form onSubmit={handleProductSubmit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Product Name</label>
                   <input
@@ -784,7 +836,7 @@ export default function Dashboard() {
                 
                 {/* Image Previews Grid */}
                 {(productForm.existingImages.length > 0 || productForm.images.length > 0) && (
-                  <div className="grid grid-cols-4 gap-4 mb-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-4">
                     {/* Existing Images */}
                     {productForm.existingImages.map((url, idx) => (
                       <div key={`existing-${idx}`} className="relative aspect-square rounded-lg overflow-hidden border border-white/10 group">
@@ -797,7 +849,7 @@ export default function Dashboard() {
                               existingImages: productForm.existingImages.filter((_, i) => i !== idx)
                             });
                           }}
-                          className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                         >
                           <span className="bg-red-500/80 text-white px-2 py-1 rounded text-xs font-semibold tracking-wider hover:bg-red-600 transition-colors">
                             REMOVE
@@ -820,7 +872,7 @@ export default function Dashboard() {
                                 images: productForm.images.filter((_, i) => i !== idx)
                               });
                             }}
-                            className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                           >
                             <span className="bg-red-500/80 text-white px-2 py-1 rounded text-xs font-semibold tracking-wider hover:bg-red-600 transition-colors">
                               REMOVE

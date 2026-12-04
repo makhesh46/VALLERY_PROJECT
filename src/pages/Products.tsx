@@ -13,6 +13,7 @@ export default function Products() {
   const [coords, setCoords] = useState({ x: 0, y: 0 });
 
   const handleHeaderMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.innerWidth < 768) return;
     const width = window.innerWidth;
     const height = window.innerHeight;
     const xOffset = (e.clientX - width / 2) / (width / 2);
@@ -70,23 +71,25 @@ export default function Products() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] pt-32 pb-20 overflow-hidden">
+    <div className="min-h-screen bg-[#0a0a0a] pt-28 pb-16 md:pt-32 md:pb-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           onMouseMove={handleHeaderMouseMove}
           onMouseLeave={handleHeaderMouseLeave}
-          className="mb-16 text-center cursor-default"
+          className="mb-10 md:mb-16 text-center cursor-default"
           style={{
-            transform: `translate3d(${-coords.x}px, ${-coords.y}px, 0)`,
+            transform: coords.x !== 0 || coords.y !== 0
+              ? `translate3d(${-coords.x}px, ${coords.y}px, 0)`
+              : undefined,
             transition: 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1)'
           }}
         >
-          <h1 className="text-5xl md:text-6xl font-serif text-white mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif text-white mb-4 md:mb-6">
             {settings?.collectionTitle || 'The Collection'}
           </h1>
-          <p className="text-white/50 max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-white/50 max-w-2xl mx-auto">
             {settings?.collectionDescription ||
               'Browse our complete range of precision-engineered agricultural machinery and smart farming solutions. Every product is built with rugged durability, advanced engineering, and uncompromising attention to performance.'}
           </p>

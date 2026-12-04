@@ -50,18 +50,19 @@ export default function RequestModal({ isOpen, onClose, product }: RequestModalP
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="bg-[#1a1a1a] border border-white/10 rounded-2xl w-full max-w-lg overflow-hidden relative"
+          className="bg-[#1a1a1a] border border-white/10 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto relative"
         >
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors"
+            aria-label="Close modal"
+            className="absolute top-4 right-4 p-1 text-white/50 hover:text-white transition-colors"
           >
             <X size={24} />
           </button>
 
-          <div className="p-8">
-            <h2 className="text-3xl font-serif mb-2 text-white">Request Product</h2>
-            <p className="text-white/60 mb-8">You are requesting: <span className="text-[#c5a059]">{product?.name}</span></p>
+          <div className="p-6 sm:p-8">
+            <h2 className="text-2xl sm:text-3xl font-serif mb-2 text-white pr-8">Request Product</h2>
+            <p className="text-sm sm:text-base text-white/60 mb-6 sm:mb-8">You are requesting: <span className="text-[#c5a059]">{product?.name}</span></p>
 
             {success ? (
               <div className="text-center py-12">
@@ -86,7 +87,7 @@ export default function RequestModal({ isOpen, onClose, product }: RequestModalP
                   />
                 </div>
                 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs uppercase tracking-widest text-white/60 mb-2">Email</label>
                     <input

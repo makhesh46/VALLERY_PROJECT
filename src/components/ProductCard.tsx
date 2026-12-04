@@ -18,6 +18,7 @@ export default function ProductCard({ product, onRequest }: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.innerWidth < 768) return;
     const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
     const width = rect.width;
@@ -35,6 +36,7 @@ export default function ProductCard({ product, onRequest }: ProductCardProps) {
   };
 
   const handleMouseEnter = () => {
+    if (window.innerWidth < 768) return;
     setIsHovered(true);
   };
 
@@ -91,19 +93,19 @@ export default function ProductCard({ product, onRequest }: ProductCardProps) {
         </Link>
         
         <div 
-          className="flex flex-1 flex-col p-6"
+          className="flex flex-1 flex-col p-5 sm:p-6"
           style={{ 
             transform: isHovered ? 'translateZ(45px)' : 'translateZ(0px)',
             transition: 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)'
           }}
         >
-          <div className="flex justify-between items-start mb-2">
-            <Link to={`/products/${product._id}`}>
-              <h3 className="text-xl font-serif text-white group-hover:text-[#c5a059] transition-colors line-clamp-1">
+          <div className="flex justify-between items-start gap-3 mb-2">
+            <Link to={`/products/${product._id}`} className="min-w-0">
+              <h3 className="text-lg sm:text-xl font-serif text-white group-hover:text-[#c5a059] transition-colors line-clamp-1">
                 {product.name}
               </h3>
             </Link>
-            <p className="text-lg font-medium text-[#c5a059]">₹{product.price}</p>
+            <p className="text-base sm:text-lg font-medium text-[#c5a059] shrink-0">₹{product.price}</p>
           </div>
           
           <p className="text-sm text-white/70 line-clamp-2 mb-6 flex-1">
